@@ -1,8 +1,34 @@
+import { useRef } from "react"
 import RevealText from '../Components/RevealText';
 import '../App.css';
 import { Helmet } from 'react-helmet';
+import emailjs from "emailjs-com";
 
 function Contact() {
+  const formRef = useRef();
+
+  const sendEmail = (e) => {
+    e.preventDefault();
+
+    emailjs
+      .sendForm(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        formRef.current,
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+      )
+      .then(() => {
+        alert("E-post sendt!");
+        formRef.current.reset();
+      })
+      .catch((error) => {
+        console.error("EmailJS error:", error);
+        alert("Noe gikk galt!");
+      });
+  }
+
+
+
   return (
     <>
       <Helmet>
@@ -74,35 +100,36 @@ function Contact() {
             </RevealText>
             
             <RevealText DURATION={1.3}>
-              <form className="bg-gray-50 p-6 rounded-lg shadow-inner">
-                <h3 className="text-xl font-bold text-blue-800 mb-6">Send oss en melding</h3>
+              <form className="bg-gray-50 p-6 rounded-lg shadow-inner" ref={formRef} onSubmit={sendEmail}>
+                <label className="text-xl font-bold text-blue-800 mb-6">Send oss en melding</label>
                 
                 <div className="space-y-4">
                   <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">Navn</label>
-                    <input type="text" id="name" className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" />
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Navn</label>
+                    <input required type="text" name="name" placeholder="Navn" className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" />
                   </div>
                   
                   <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">E-post</label>
-                    <input type="email" id="email" className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" />
+                    <label className="block text-sm font-medium text-gray-700 mb-1">E-post</label>
+                    <input required type="email" name="email" placeholder="E-post" className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" />
                   </div>
                   
                   <div>
-                    <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">Telefon</label>
-                    <input type="tel" id="phone" className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" />
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Telefon</label>
+                    <input required type="number" name="phone" placeholder="+47 123 45 678" className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" />
                   </div>
                   
                   <div>
-                    <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">Melding</label>
-                    <textarea id="message" rows="4" className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"></textarea>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Melding</label>
+                    <textarea required name="message" placeholder="Skriv din medling her..." rows="4" className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"></textarea>
                   </div>
                   
-                  <button type="submit" className="w-full bg-blue-600 text-white font-semibold py-3 rounded-md shadow-md transition-all ease-in-out duration-300 hover:bg-blue-700">
+                  <button type="submit" className="w-full bg-blue-600 text-white font-semibold py-3 cursor rounded-md shadow-md transition-all ease-in-out duration-300 hover:bg-blue-700">
                     Send melding
                   </button>
                 </div>
               </form>
+
             </RevealText>
           </div>
         </div>
