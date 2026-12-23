@@ -20,6 +20,7 @@
 @layer base {
   html {
     color-scheme: light;
+    scroll-padding-top: 72px; /* plass til menyen som ligger fast øverst */
   }
 
   /* Settes av forsiden, så rullingen er myk der, men ikke når man bytter side */
