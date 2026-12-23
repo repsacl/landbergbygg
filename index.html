@@ -1,27 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="nb">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="/LB_Logo.svg" type="image/svg+xml" />
 
-  <title>Landberg Bygg AS</title>
+  <title>Landberg Bygg AS | Tømrer i Fredrikstad</title>
+  <meta name="description" content="Tømrerfirma i Fredrikstad. Landberg Bygg AS utfører renovering, tilbygg, terrasser og arbeid på tak og fasade. Ta kontakt for uforpliktende befaring." />
+  <meta name="theme-color" content="#5fb3f9" />
+  <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FTNBTCXG3G"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
+  <!-- Forhåndsvisning når lenken deles -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="nb_NO" />
+  <meta property="og:url" content="https://landbergbygg.no/" />
+  <meta property="og:title" content="Landberg Bygg AS | Tømrer i Fredrikstad" />
+  <meta property="og:description" content="Renovering, tilbygg, terrasser og arbeid på tak og fasade. Uforpliktende befaring." />
+  <meta property="og:image" content="https://landbergbygg.no/LogoFullLandbergBygg.png" />
 
-    gtag('config', 'G-FTNBTCXG3G');
+  <!-- Bedriftsinformasjon til søkemotorer -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "GeneralContractor",
+    "name": "Landberg Bygg AS",
+    "url": "https://landbergbygg.no/",
+    "logo": "https://landbergbygg.no/LogoFullLandbergBygg.png",
+    "telephone": "+4745911367",
+    "email": "post@landbergbygg.no",
+    "address": { "@type": "PostalAddress", "addressLocality": "Fredrikstad", "addressCountry": "NO" },
+    "areaServed": "Fredrikstad"
+  }
   </script>
 </head>
 
 <body>
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
+
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "658c4b7f2f6a4f1196381190c94d8835"}'></script>
 </body>
 
 </html>

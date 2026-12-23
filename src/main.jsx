@@ -1,30 +1,27 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { createBrowserRouter, RouterProvider, Outlet } from 'react-router-dom'
+import { createBrowserRouter, Navigate, Outlet, RouterProvider, ScrollRestoration } from 'react-router-dom'
+import { LazyMotion, MotionConfig, domAnimation } from 'motion/react'
 
 import App from './Pages/App.jsx'
-import About from './Pages/Om.jsx'
-import Contact from './Pages/Kontakt.jsx'
+import Personvern from './Pages/Personvern.jsx'
 import Nopage from './Pages/NoPage.jsx'
 
 import NavBar from './Components/NavBar'
 import Footer from './Components/Footer'
-import Lines from './Components/BakgrunnLinjer.jsx'
-import Merke from './Components/Merke.jsx'
 
 import './index.css'
 
 function Layout() {
   return (
-    <>
+    <div className="flex min-h-screen flex-col">
       <NavBar />
-      <Merke />
-      <Lines />
-      <main className="flex-grow">
+      <main className="grow">
         <Outlet />
       </main>
       <Footer />
-    </>
+      <ScrollRestoration />
+    </div>
   )
 }
 
@@ -34,31 +31,23 @@ const router = createBrowserRouter([
     element: <Layout />,
     errorElement: <Nopage />,
     children: [
-      {
-        path: '/',
-        element: <App />,
-      },
-      {
-        path: '/om',
-        element: <About />,
-      },
-      {
-        path: '/kontakt',
-        element: <Contact />,
-      },
-      // {
-      //   path: '/galleri',
-      //   element: <Galleri />,
-      // },
+      { index: true, element: <App /> },
+      { path: 'personvern', element: <Personvern /> },
+      // Gamle adresser som kan ligge i Google eller i bokmerker
+      { path: 'om', element: <Navigate to="/#om" replace /> },
+      { path: 'kontakt', element: <Navigate to="/#kontakt" replace /> },
+      { path: '*', element: <Nopage /> },
     ],
   },
-
 ])
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-
-    <RouterProvider router={router} />
-
+    {/* reducedMotion="user" slår av bevegelser for dem som har bedt om det på enheten sin */}
+    <LazyMotion features={domAnimation} strict>
+      <MotionConfig reducedMotion="user">
+        <RouterProvider router={router} />
+      </MotionConfig>
+    </LazyMotion>
   </React.StrictMode>,
 )
